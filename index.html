@@ -1,0 +1,246 @@
+```react
+import React, { useState, useEffect } from 'react';
+import { Mail, MapPin, Hammer, ShieldCheck, Clock, Award, Send, ChevronRight, Menu, X, Instagram, Facebook } from 'lucide-react';
+
+export default function App() {
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
+
+  // Efeito para mudar o fundo do menu ao rolar
+  useEffect(() => {
+    const handleScroll = () => {
+      setIsScrolled(window.scrollY > 50);
+    };
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
+  const scrollToSection = (id) => {
+    setIsMenuOpen(false);
+    const element = document.getElementById(id);
+    if (element) {
+      element.scrollIntoView({ behavior: 'smooth' });
+    }
+  };
+
+  return (
+    <div className="min-h-screen bg-stone-50 font-sans text-stone-900 overflow-x-hidden">
+      
+      {/* Navegação */}
+      <nav className={`fixed w-full z-50 transition-all duration-300 ${isScrolled ? 'bg-white shadow-md py-3' : 'bg-transparent py-6'}`}>
+        <div className="max-w-7xl mx-auto px-6 flex justify-between items-center">
+          <div className="flex items-center gap-2 cursor-pointer" onClick={() => scrollToSection('inicio')}>
+            <Hammer className={`w-8 h-8 ${isScrolled ? 'text-amber-800' : 'text-amber-500'}`} />
+            <div className="flex flex-col leading-none">
+              <span className={`text-xl font-black tracking-tighter ${isScrolled ? 'text-stone-900' : 'text-white'}`}>G. FERREIRA</span>
+              <span className={`text-[10px] tracking-widest font-bold uppercase ${isScrolled ? 'text-amber-800' : 'text-amber-400'}`}>Marcenaria</span>
+            </div>
+          </div>
+
+          {/* Desktop Menu */}
+          <div className={`hidden md:flex items-center gap-8 text-sm font-bold uppercase tracking-wider ${isScrolled ? 'text-stone-600' : 'text-stone-200'}`}>
+            <button onClick={() => scrollToSection('inicio')} className="hover:text-amber-600 transition">Início</button>
+            <button onClick={() => scrollToSection('servicos')} className="hover:text-amber-600 transition">Serviços</button>
+            <button onClick={() => scrollToSection('sobre')} className="hover:text-amber-600 transition">A Fábrica</button>
+            <button 
+              onClick={() => scrollToSection('contato')}
+              className="bg-amber-700 hover:bg-amber-800 text-white px-6 py-2 rounded-sm transition shadow-lg"
+            >
+              Orçamento
+            </button>
+          </div>
+
+          {/* Mobile Toggle */}
+          <button className="md:hidden text-white" onClick={() => setIsMenuOpen(!isMenuOpen)}>
+            {isMenuOpen ? <X className="text-stone-900" /> : <Menu className={isScrolled ? 'text-stone-900' : 'text-white'} />}
+          </button>
+        </div>
+      </nav>
+
+      {/* Menu Mobile Lateral */}
+      <div className={`fixed inset-0 z-[60] bg-white transition-transform duration-500 ${isMenuOpen ? 'translate-x-0' : 'translate-x-full'} md:hidden`}>
+        <div className="p-6 flex flex-col h-full">
+          <button onClick={() => setIsMenuOpen(false)} className="self-end p-2"><X className="w-8 h-8 text-stone-900" /></button>
+          <div className="flex flex-col gap-8 mt-12 text-2xl font-black text-stone-900 uppercase italic">
+            <button onClick={() => scrollToSection('inicio')}>Início</button>
+            <button onClick={() => scrollToSection('servicos')}>Serviços</button>
+            <button onClick={() => scrollToSection('sobre')}>A Fábrica</button>
+            <button onClick={() => scrollToSection('contato')} className="text-amber-700 text-left">Orçamento</button>
+          </div>
+        </div>
+      </div>
+
+      {/* Hero Section */}
+      <header id="inicio" className="relative h-[90vh] flex items-center justify-center bg-stone-900">
+        <div className="absolute inset-0 overflow-hidden">
+          <img 
+            src="https://images.unsplash.com/photo-1556910103-1c02745aae4d?q=80&w=2070&auto=format&fit=crop" 
+            alt="Cozinha Planejada de Luxo" 
+            className="w-full h-full object-cover opacity-50 scale-105"
+          />
+          <div className="absolute inset-0 bg-gradient-to-r from-stone-900 via-stone-900/40 to-transparent"></div>
+        </div>
+        
+        <div className="relative z-10 max-w-7xl mx-auto px-6 w-full">
+          <div className="max-w-2xl">
+            <h2 className="text-amber-500 font-bold tracking-[0.3em] mb-4 text-sm">DESIGN EM SÃO PAULO</h2>
+            <h1 className="text-5xl md:text-7xl font-black text-white leading-[0.9] mb-8 tracking-tighter">
+              MÓVEIS QUE <br /> <span className="italic text-stone-300 underline decoration-amber-600">DEFINEM</span> ESPAÇOS
+            </h1>
+            <p className="text-stone-300 text-lg mb-10 leading-relaxed font-light">
+              Especialistas em marcenaria de alto padrão. Transformamos as suas ideias em projetos executivos precisos e móveis com acabamento impecável.
+            </p>
+            <button 
+              onClick={() => scrollToSection('contato')}
+              className="group bg-amber-700 hover:bg-amber-600 text-white px-8 py-4 flex items-center gap-3 text-lg font-bold transition-all shadow-2xl"
+            >
+              SOLICITAR PROJETO <ChevronRight className="group-hover:translate-x-1 transition" />
+            </button>
+          </div>
+        </div>
+      </header>
+
+      {/* Diferenciais */}
+      <section className="py-20 bg-white">
+        <div className="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-3 gap-12">
+          <div className="p-8 border-l-2 border-amber-100 hover:border-amber-600 transition duration-500">
+            <ShieldCheck className="w-12 h-12 text-amber-700 mb-6" />
+            <h4 className="text-xl font-black mb-4 uppercase tracking-tighter">Garantia e Qualidade</h4>
+            <p className="text-stone-500 leading-relaxed">Materiais selecionados e processos de fabricação rigorosos para garantir a longevidade de cada peça produzida.</p>
+          </div>
+          <div className="p-8 border-l-2 border-amber-100 hover:border-amber-600 transition duration-500">
+            <Clock className="w-12 h-12 text-amber-700 mb-6" />
+            <h4 className="text-xl font-black mb-4 uppercase tracking-tighter">Prazo de Entrega</h4>
+            <p className="text-stone-500 leading-relaxed">Respeito total ao cronograma estabelecido. O seu planeamento é a nossa prioridade número um.</p>
+          </div>
+          <div className="p-8 border-l-2 border-amber-100 hover:border-amber-600 transition duration-500">
+            <Award className="w-12 h-12 text-amber-700 mb-6" />
+            <h4 className="text-xl font-black mb-4 uppercase tracking-tighter">Acabamento Premium</h4>
+            <p className="text-stone-500 leading-relaxed">Mão de obra especializada que cuida de cada detalhe, do corte preciso à ferragem mais moderna.</p>
+          </div>
+        </div>
+      </section>
+
+      {/* Projetos/Galeria */}
+      <section id="servicos" className="py-24 bg-stone-100">
+        <div className="max-w-7xl mx-auto px-6">
+          <div className="flex flex-col md:flex-row justify-between items-end mb-16 gap-6">
+            <div>
+              <p className="text-amber-700 font-bold tracking-widest text-sm mb-2 uppercase">Nosso Portfólio</p>
+              <h2 className="text-4xl md:text-6xl font-black text-stone-900 tracking-tighter uppercase">Soluções Sob Medida</h2>
+            </div>
+            <div className="w-20 h-1 bg-amber-600"></div>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <div className="group relative aspect-[16/10] overflow-hidden bg-stone-200">
+              <img 
+                src="https://images.unsplash.com/photo-1600585152220-90363fe7e115?q=80&w=1200&auto=format&fit=crop" 
+                alt="Cozinha Planejada Minimalista" 
+                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+              />
+              <div className="absolute bottom-0 left-0 p-8 w-full bg-gradient-to-t from-black/80 to-transparent text-white">
+                <h3 className="text-2xl font-bold uppercase italic">Cozinhas Gourmet</h3>
+                <p className="text-stone-300 text-sm">Otimização e elegância para o coração da casa.</p>
+              </div>
+            </div>
+            <div className="group relative aspect-[16/10] overflow-hidden bg-stone-200">
+              <img 
+                src="https://images.unsplash.com/photo-1595428774223-ef52624120d2?q=80&w=1200&auto=format&fit=crop" 
+                alt="Quarto com armários planejados" 
+                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+              />
+              <div className="absolute bottom-0 left-0 p-8 w-full bg-gradient-to-t from-black/80 to-transparent text-white">
+                <h3 className="text-2xl font-bold uppercase italic">Dormitórios & Closets</h3>
+                <p className="text-stone-300 text-sm">Conforto e organização para o seu descanso.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Contacto e Dados */}
+      <section id="contato" className="py-24 bg-stone-900 text-white">
+        <div className="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
+          <div>
+            <h2 className="text-4xl font-black mb-8 italic uppercase tracking-tighter">
+              Vamos construir o seu <span className="text-amber-500">próximo projeto?</span>
+            </h2>
+            
+            <div className="space-y-8 mb-12">
+              <div className="flex items-start gap-4">
+                <div className="bg-amber-700/20 p-3 rounded-full text-amber-500">
+                  <MapPin className="w-6 h-6" />
+                </div>
+                <div>
+                  <h5 className="font-bold uppercase text-xs tracking-widest text-amber-500 mb-1">Endereço</h5>
+                  <p className="text-stone-400">Rua Thyrso Burgos Lopes, 532, Cidade Kemel<br />São Paulo - SP | CEP: 08130-050</p>
+                </div>
+              </div>
+
+              <div className="flex items-start gap-4">
+                <div className="bg-amber-700/20 p-3 rounded-full text-amber-500">
+                  <Mail className="w-6 h-6" />
+                </div>
+                <div>
+                  <h5 className="font-bold uppercase text-xs tracking-widest text-amber-500 mb-1">E-mail Comercial</h5>
+                  <p className="text-stone-400">Emitentegustavoferreira@gmail.com</p>
+                </div>
+              </div>
+
+              <div className="flex items-start gap-4">
+                <div className="bg-amber-700/20 p-3 rounded-full text-amber-500">
+                  <Award className="w-6 h-6" />
+                </div>
+                <div>
+                  <h5 className="font-bold uppercase text-xs tracking-widest text-amber-500 mb-1">Informações Legais</h5>
+                  <p className="text-stone-400 font-mono">CNPJ: 54.683.136/0001-72</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div className="bg-stone-800 p-8 md:p-12 shadow-2xl rounded-sm border-t-4 border-amber-600">
+            <h3 className="text-2xl font-bold mb-8 uppercase tracking-tighter">Solicite um Orçamento</h3>
+            <form className="space-y-6" onSubmit={(e) => e.preventDefault()}>
+              <input 
+                type="text" 
+                placeholder="Nome Completo" 
+                className="w-full bg-stone-700/50 border border-stone-600 p-4 outline-none focus:border-amber-500 transition text-white" 
+              />
+              <input 
+                type="email" 
+                placeholder="Seu Melhor E-mail" 
+                className="w-full bg-stone-700/50 border border-stone-600 p-4 outline-none focus:border-amber-500 transition text-white" 
+              />
+              <textarea 
+                rows="4" 
+                placeholder="Qual ambiente pretende mobiliar? (ex: Cozinha, Sala, Escritório)" 
+                className="w-full bg-stone-700/50 border border-stone-600 p-4 outline-none focus:border-amber-500 transition text-white resize-none"
+              ></textarea>
+              <button className="w-full bg-amber-700 hover:bg-amber-600 text-white font-black py-4 uppercase tracking-widest transition-all flex items-center justify-center gap-3">
+                ENVIAR MENSAGEM <Send className="w-4 h-4" />
+              </button>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer className="py-12 bg-black border-t border-stone-800">
+        <div className="max-w-7xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-8">
+          <div className="flex items-center gap-2 grayscale opacity-50">
+            <Hammer className="text-white" />
+            <span className="text-white font-black uppercase tracking-tighter text-lg leading-none">G. FERREIRA</span>
+          </div>
+          
+          <p className="text-stone-600 text-[10px] tracking-[0.2em] font-bold uppercase text-center md:text-right">
+            © {new Date().getFullYear()} G. FERREIRA MÓVEIS PLANEJADOS • TODOS OS DIREITOS RESERVADOS
+          </p>
+        </div>
+      </footer>
+    </div>
+  );
+}
+
+```
